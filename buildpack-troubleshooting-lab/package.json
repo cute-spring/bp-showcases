@@ -1,0 +1,25 @@
+{
+  "name": "buildpack-troubleshooting-lab",
+  "version": "1.0.0",
+  "description": "Buildpack故障排查实验室 - 交互式学习常见问题诊断和解决",
+  "main": "src/index.html",
+  "scripts": {
+    "dev": "live-server src --port=3003 --open",
+    "build": "echo 'Build completed'",
+    "test": "echo 'Running tests...'",
+    "demo": "live-server src --port=3003"
+  },
+  "keywords": [
+    "buildpack",
+    "troubleshooting", 
+    "diagnostics",
+    "cloud-native",
+    "learning-lab"
+  ],
+  "author": "Buildpack Learning Path",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {}
+}

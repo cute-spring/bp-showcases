@@ -1,0 +1,55 @@
+{
+  "name": "buildpack-first-glance",
+  "version": "1.0.0",
+  "description": "Buildpack构建过程可视化学习工具 - 通过交互式界面展示云原生应用构建的生命周期",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "live-server src --port=3000 --open",
+    "build": "echo '构建完成（静态文件无需编译）'",
+    "test": "echo '运行测试...' && exit 0",
+    "demo": "./scripts/build-demo.sh --step=full",
+    "demo-detect": "./scripts/build-demo.sh --step=detect",
+    "demo-analyze": "./scripts/build-demo.sh --step=analyze", 
+    "demo-build": "./scripts/build-demo.sh --step=build",
+    "demo-export": "./scripts/build-demo.sh --step=export",
+    "clean": "./scripts/build-demo.sh --clean",
+    "docker-up": "docker-compose up -d web-ui",
+    "docker-down": "docker-compose down",
+    "docker-logs": "docker-compose logs web-ui"
+  },
+  "keywords": [
+    "buildpack",
+    "cloud-native",
+    "learning",
+    "visualization",
+    "docker",
+    "container",
+    "devops",
+    "education"
+  ],
+  "author": "Buildpack学习项目组",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=7.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/buildpack-learning-path.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/buildpack-learning-path/issues"
+  },
+  "homepage": "https://github.com/your-username/buildpack-learning-path#readme",
+  "files": [
+    "src/",
+    "scripts/",
+    "docs/",
+    "docker-compose.yml",
+    "README.md"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "buildpack-customization-workshop",
+  "version": "1.0.0",
+  "description": "Buildpack 自定义工作坊 - 学习如何创建和自定义 Buildpack",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node src/app.js",
+    "start": "node src/app.js",
+    "build": "echo 'Buildpack 自定义工作坊不需要构建步骤'",
+    "test": "echo '运行自定义工作坊测试'",
+    "workshop": "node scripts/run-workshop.js"
+  },
+  "keywords": [
+    "buildpack",
+    "customization",
+    "workshop",
+    "cloud-native",
+    "cncf"
+  ],
+  "author": "Buildpack Learning Path",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "chalk": "^4.1.2",
+    "inquirer": "^8.2.5",
+    "yaml": "^2.2.2",
+    "glob": "^8.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

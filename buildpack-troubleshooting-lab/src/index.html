@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Buildpack故障排查实验室</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title"><i class="fas fa-tools"></i> Buildpack故障排查实验室</h1>
+            <p class="subtitle">掌握常见问题的诊断和解决技能</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 故障场景选择 -->
+            <section class="scenario-selector">
+                <h2><i class="fas fa-bug"></i> 选择故障场景</h2>
+                <div class="scenario-cards">
+                    <div class="scenario-card" data-scenario="dependency" onclick="selectScenario('dependency')">
+                        <div class="scenario-icon"><i class="fas fa-box"></i></div>
+                        <h3>依赖解析失败</h3>
+                        <p>包管理器和依赖问题</p>
+                        <span class="difficulty-badge easy">初级</span>
+                    </div>
+                    
+                    <div class="scenario-card" data-scenario="environment" onclick="selectScenario('environment')">
+                        <div class="scenario-icon"><i class="fas fa-cog"></i></div>
+                        <h3>环境配置错误</h3>
+                        <p>构建环境设置问题</p>
+                        <span class="difficulty-badge medium">中级</span>
+                    </div>
+                    
+                    <div class="scenario-card" data-scenario="network" onclick="selectScenario('network')">
+                        <div class="scenario-icon"><i class="fas fa-wifi"></i></div>
+                        <h3>网络连接问题</h3>
+                        <p>下载和连接故障</p>
+                        <span class="difficulty-badge hard">高级</span>
+                    </div>
+                    
+                    <div class="scenario-card" data-scenario="runtime" onclick="selectScenario('runtime')">
+                        <div class="scenario-icon"><i class="fas fa-play-circle"></i></div>
+                        <h3>运行时错误</h3>
+                        <p>应用启动和执行问题</p>
+                        <span class="difficulty-badge expert">专家</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 故障详情和诊断 -->
+            <section class="diagnosis-area" id="diagnosisArea">
+                <div class="diagnosis-placeholder">
+                    <div class="placeholder-icon"><i class="fas fa-search"></i></div>
+                    <h3>选择一个故障场景开始诊断</h3>
+                    <p>点击上方的场景卡片来学习如何诊断和解决特定问题</p>
+                </div>
+            </section>
+
+            <!-- 诊断工具包 -->
+            <section class="tools-section">
+                <h2><i class="fas fa-toolbox"></i> 诊断工具包</h2>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4>日志分析器</h4>
+                        <p>解析Buildpack输出日志</p>
+                        <button class="tool-btn" onclick="openTool('logs')">使用工具</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-terminal"></i></div>
+                        <h4>环境检查</h4>
+                        <p>验证运行时环境</p>
+                        <button class="tool-btn" onclick="openTool('env')">使用工具</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h4>依赖验证</h4>
+                        <p>检查包依赖关系</p>
+                        <button class="tool-btn" onclick="openTool('deps')">使用工具</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>安全扫描</h4>
+                        <p>检测安全漏洞</p>
+                        <button class="tool-btn" onclick="openTool('security')">使用工具</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 解决方案库 -->
+            <section class="solutions-section">
+                <h2><i class="fas fa-lightbulb"></i> 解决方案库</h2>
+                <div class="solutions-accordion" id="solutionsAccordion">
+                    <div class="solution-placeholder">
+                        <p>选择故障场景后显示相应的解决方案</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Buildpack 学习路径 - 项目4: 故障排查实验室</p>
+            <div class="footer-links">
+                <a href="#" onclick="resetLab()"><i class="fas fa-sync"></i> 重置实验室</a>
+                <a href="#" onclick="showHelp()"><i class="fas fa-question-circle"></i> 帮助</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 工具模态框 -->
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- 工具内容动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

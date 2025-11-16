@@ -1,0 +1,19 @@
+# 简单的Web服务器Dockerfile - 使用国内镜像源
+FROM registry.cn-hangzhou.aliyuncs.com/library/node:18-alpine
+
+WORKDIR /app
+
+# 复制项目文件
+COPY package*.json ./
+COPY src/ ./src/
+COPY docs/ ./docs/
+
+# 安装依赖 - 使用淘宝npm镜像
+RUN npm config set registry https://registry.npmmirror.com/ && \
+    npm install
+
+# 暴露端口
+EXPOSE 3000
+
+# 启动命令
+CMD ["npm", "start"]

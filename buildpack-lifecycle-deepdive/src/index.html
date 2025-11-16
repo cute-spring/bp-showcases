@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildpack 生命周期深入解析</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title animate__animated animate__fadeInDown">🔍 Buildpack 生命周期深入解析</h1>
+            <p class="subtitle">可视化探索 Detect、Analyze、Build、Export 四个核心阶段</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 阶段选择器 -->
+            <section class="phase-selector">
+                <h2>选择要探索的生命周期阶段</h2>
+                <div class="phase-cards">
+                    <div class="phase-card" data-phase="detect" onclick="selectPhase('detect')">
+                        <div class="phase-icon">🔎</div>
+                        <h3>Detect 检测阶段</h3>
+                        <p>识别应用类型和所需Buildpack</p>
+                        <div class="phase-badge">阶段 1</div>
+                    </div>
+                    
+                    <div class="phase-card" data-phase="analyze" onclick="selectPhase('analyze')">
+                        <div class="phase-icon">📊</div>
+                        <h3>Analyze 分析阶段</h3>
+                        <p>分析依赖关系和构建环境</p>
+                        <div class="phase-badge">阶段 2</div>
+                    </div>
+                    
+                    <div class="phase-card" data-phase="build" onclick="selectPhase('build')">
+                        <div class="phase-icon">🏗️</div>
+                        <h3>Build 构建阶段</h3>
+                        <p>执行实际的构建过程和依赖安装</p>
+                        <div class="phase-badge">阶段 3</div>
+                    </div>
+                    
+                    <div class="phase-card" data-phase="export" onclick="selectPhase('export')">
+                        <div class="phase-icon">📦</div>
+                        <h3>Export 导出阶段</h3>
+                        <p>生成最终的可运行镜像</p>
+                        <div class="phase-badge">阶段 4</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 阶段详情展示区 -->
+            <section class="phase-details" id="phaseDetails">
+                <div class="details-placeholder">
+                    <div class="placeholder-icon">👆</div>
+                    <h3>选择一个阶段开始探索</h3>
+                    <p>点击上方的阶段卡片来深入了解每个Buildpack生命周期阶段</p>
+                </div>
+            </section>
+
+            <!-- 完整流程可视化 -->
+            <section class="full-process">
+                <h2>📋 完整生命周期流程</h2>
+                <div class="process-flow">
+                    <div class="process-step" data-step="detect">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Detect</div>
+                        <div class="step-description">应用检测</div>
+                    </div>
+                    
+                    <div class="process-arrow">→</div>
+                    
+                    <div class="process-step" data-step="analyze">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Analyze</div>
+                        <div class="step-description">依赖分析</div>
+                    </div>
+                    
+                    <div class="process-arrow">→</div>
+                    
+                    <div class="process-step" data-step="build">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Build</div>
+                        <div class="step-description">构建执行</div>
+                    </div>
+                    
+                    <div class="process-arrow">→</div>
+                    
+                    <div class="process-step" data-step="export">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Export</div>
+                        <div class="step-description">镜像导出</div>
+                    </div>
+                </div>
+                
+                <button class="run-full-process-btn" onclick="runFullProcess()">
+                    🚀 运行完整生命周期演示
+                </button>
+            </section>
+
+            <!-- 数据传递可视化 -->
+            <section class="data-flow">
+                <h2>📡 阶段间数据传递</h2>
+                <div class="data-flow-diagram" id="dataFlowDiagram">
+                    <div class="data-flow-placeholder">
+                        <p>运行演示后显示阶段间的数据传递关系</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Buildpack 学习路径 - 项目3: 生命周期深入解析</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

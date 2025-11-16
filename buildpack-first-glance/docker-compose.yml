@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # 可视化界面服务
+  web-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app/src
+      - ./docs:/app/docs
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+    restart: unless-stopped
+    networks:
+      - buildpack-demo
+
+  # Buildpack 演示环境
+  buildpack-env:
+    image: buildpacksio/pack:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./scripts:/app/scripts
+      - /tmp/buildpack-demo:/tmp/buildpack-demo
+    working_dir: /tmp/buildpack-demo
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - PACK_NO_COLOR=false
+    networks:
+      - buildpack-demo
+    profiles:
+      - demo
+
+  # 示例应用（构建后运行）
+  demo-app:
+    build:
+      context: /tmp/buildpack-demo
+      dockerfile: Dockerfile.demo
+    ports:
+      - "3001:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - buildpack-demo
+    profiles:
+      - app
+
+networks:
+  buildpack-demo:
+    driver: bridge
+    name: buildpack-demo-network
+
+volumes:
+  buildpack-cache:
+    name: buildpack-demo-cache

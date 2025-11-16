@@ -1,0 +1,23 @@
+{
+  "name": "buildpack-manual-lifecycle",
+  "version": "1.0.0",
+  "description": "手动构建Buildpack生命周期的深入学习和实践项目",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "live-server src --port=3004 --open",
+    "build": "echo 'Build process would go here'",
+    "demo": "node scripts/run-manual-demo.js",
+    "manual-build": "./scripts/manual-build.sh",
+    "test": "echo 'Test process would go here'"
+  },
+  "keywords": ["buildpack", "manual", "lifecycle", "custom", "integration"],
+  "author": "Buildpack Advanced Learner",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "animate.css": "^4.1.1"
+  }
+}

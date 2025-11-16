@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildpack 构建过程可视化 - First Glance</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Buildpack 构建过程可视化</h1>
+            <p class="subtitle">一步一步探索云原生应用构建的生命周期</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step" data-step="detect">
+                    <div class="step-icon">🔎</div>
+                    <div class="step-label">检测</div>
+                    <div class="step-status">等待</div>
+                </div>
+                <div class="progress-step" data-step="analyze">
+                    <div class="step-icon">📊</div>
+                    <div class="step-label">分析</div>
+                    <div class="step-status">等待</div>
+                </div>
+                <div class="progress-step" data-step="build">
+                    <div class="step-icon">🔨</div>
+                    <div class="step-label">构建</div>
+                    <div class="step-status">等待</div>
+                </div>
+                <div class="progress-step" data-step="export">
+                    <div class="step-icon">🚢</div>
+                    <div class="step-label">导出</div>
+                    <div class="step-status">等待</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">🚀 开始构建演示</button>
+            <button id="step-btn" class="btn btn-secondary">⏭️ 下一步</button>
+            <button id="reset-btn" class="btn btn-warning">🔄 重置</button>
+            <button id="explain-btn" class="btn btn-info">💡 解释当前阶段</button>
+        </div>
+
+        <div class="log-container">
+            <h3>📋 构建日志实时显示</h3>
+            <div class="log-output" id="log-output">
+                <div class="log-entry info">等待构建开始...</div>
+            </div>
+            <div class="log-filters">
+                <label><input type="checkbox" name="log-level" value="info" checked> ℹ️ 信息</label>
+                <label><input type="checkbox" name="log-level" value="success" checked> ✅ 成功</label>
+                <label><input type="checkbox" name="log-level" value="warning" checked> ⚠️ 警告</label>
+                <label><input type="checkbox" name="log-level" value="error" checked> ❌ 错误</label>
+            </div>
+        </div>
+
+        <div class="explanation-panel" id="explanation-panel">
+            <h3>🎓 学习要点</h3>
+            <div class="explanation-content">
+                <p>点击"解释当前阶段"按钮查看详细说明</p>
+            </div>
+        </div>
+
+        <div class="key-points">
+            <h3>🔑 关键观察指标</h3>
+            <div class="points-grid">
+                <div class="point-card" data-stage="detect">
+                    <h4>🔎 检测阶段</h4>
+                    <ul>
+                        <li>识别应用类型</li>
+                        <li>选择Buildpack</li>
+                        <li>确定构建策略</li>
+                    </ul>
+                </div>
+                <div class="point-card" data-stage="analyze">
+                    <h4>📊 分析阶段</h4>
+                    <ul>
+                        <li>检查缓存层</li>
+                        <li>分析依赖关系</li>
+                        <li>制定构建计划</li>
+                    </ul>
+                </div>
+                <div class="point-card" data-stage="build">
+                    <h4>🔨 构建阶段</h4>
+                    <ul>
+                        <li>安装运行时</li>
+                        <li>编译源代码</li>
+                        <li>配置环境</li>
+                    </ul>
+                </div>
+                <div class="point-card" data-stage="export">
+                    <h4>🚢 导出阶段</h4>
+                    <ul>
+                        <li>创建镜像</li>
+                        <li>设置启动命令</li>
+                        <li>生成配置</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Buildpack First Glance - 可视化学习工具 | 基于 Cloud Native Buildpacks</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

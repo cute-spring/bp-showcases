@@ -1,0 +1,57 @@
+{
+  "name": "buildpack-hello-languages",
+  "version": "1.0.0",
+  "description": "多语言Buildpack构建体验工具 - 比较5种不同语言的云原生应用构建过程",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "live-server src --port=3001 --open",
+    "build": "echo '构建完成（静态文件无需编译）'",
+    "test": "echo '运行测试...' && exit 0",
+    "demo-all": "./scripts/run-all-demos.sh",
+    "demo-nodejs": "./scripts/run-demo.sh nodejs",
+    "demo-python": "./scripts/run-demo.sh python",
+    "demo-java": "./scripts/run-demo.sh java",
+    "demo-go": "./scripts/run-demo.sh go",
+    "demo-ruby": "./scripts/run-demo.sh ruby",
+    "clean": "./scripts/clean-demos.sh",
+    "setup": "./scripts/setup-environment.sh"
+  },
+  "keywords": [
+    "buildpack",
+    "multi-language",
+    "cloud-native",
+    "comparison",
+    "nodejs",
+    "python",
+    "java",
+    "go",
+    "ruby",
+    "devops",
+    "education"
+  ],
+  "author": "Buildpack学习项目组",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=7.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/buildpack-learning-path.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/buildpack-learning-path/issues"
+  },
+  "homepage": "https://github.com/your-username/buildpack-learning-path#readme",
+  "files": [
+    "src/",
+    "scripts/",
+    "docs/",
+    "examples/",
+    "README.md"
+  ]
+}

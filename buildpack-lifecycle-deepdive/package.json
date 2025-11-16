@@ -1,0 +1,22 @@
+{
+  "name": "buildpack-lifecycle-deepdive",
+  "version": "1.0.0",
+  "description": "深入理解Buildpack生命周期机制的可视化演示项目",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "live-server src --port=3002 --open",
+    "build": "echo 'Build process would go here'",
+    "demo": "node scripts/run-demo.js",
+    "test": "echo 'Test process would go here'"
+  },
+  "keywords": ["buildpack", "lifecycle", "visualization", "learning"],
+  "author": "Buildpack Learner",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "animate.css": "^4.1.1"
+  }
+}

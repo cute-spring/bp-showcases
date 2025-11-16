@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildpack多语言体验 - 云原生应用构建比较</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Buildpack多语言构建体验</h1>
+            <p class="subtitle">比较5种不同语言的云原生应用构建过程</p>
+        </header>
+
+        <div class="language-grid">
+            <div class="language-card" data-lang="nodejs">
+                <div class="language-icon">📦</div>
+                <h3>Node.js</h3>
+                <p>JavaScript运行时环境</p>
+                <button class="demo-btn" onclick="runDemo('nodejs')">运行演示</button>
+            </div>
+
+            <div class="language-card" data-lang="python">
+                <div class="language-icon">🐍</div>
+                <h3>Python</h3>
+                <p>解释型高级编程语言</p>
+                <button class="demo-btn" onclick="runDemo('python')">运行演示</button>
+            </div>
+
+            <div class="language-card" data-lang="java">
+                <div class="language-icon">☕</div>
+                <h3>Java</h3>
+                <p>面向对象编程语言</p>
+                <button class="demo-btn" onclick="runDemo('java')">运行演示</button>
+            </div>
+
+            <div class="language-card" data-lang="go">
+                <div class="language-icon">🐹</div>
+                <h3>Go</h3>
+                <p>静态强类型语言</p>
+                <button class="demo-btn" onclick="runDemo('go')">运行演示</button>
+            </div>
+
+            <div class="language-card" data-lang="ruby">
+                <div class="language-icon">💎</div>
+                <h3>Ruby</h3>
+                <p>动态面向对象语言</p>
+                <button class="demo-btn" onclick="runDemo('ruby')">运行演示</button>
+            </div>
+        </div>
+
+        <div class="comparison-section">
+            <h2>📊 构建过程比较</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>语言</th>
+                            <th>检测时间</th>
+                            <th>构建时间</th>
+                            <th>镜像大小</th>
+                            <th>构建复杂度</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-data">
+                        <tr>
+                            <td colspan="6" class="no-data">请运行演示以查看比较数据</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <h2>📝 实时输出</h2>
+            <div class="output-container">
+                <pre id="output">准备就绪，选择一种语言开始演示...</pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
